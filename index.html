@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Measure App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="mode-switcher">
+                <button id="mode-2d" class="mode-button active">2D</button>
+                <button id="mode-3d" class="mode-button">3D</button>
+            </div>
+            <div class="sidebar-content">
+                <button class="new-file-button">+ New File</button>
+                <ul class="file-list">
+                    <!-- Recent files will be added here -->
+                </ul>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="canvas-bubble">
+                <div class="filename-bar">
+                    <span id="filename" contenteditable="true">Untitled</span>
+                </div>
+                <div id="drop-area" class="drop-area">
+                    <p>Drag & drop image here or press Ctrl+V</p>
+                </div>
+                <canvas id="main-canvas"></canvas>
+            </div>
+            <div class="toolbar-bubble">
+                <button id="tool-reference-line" class="tool-button" title="Reference Line">📏</button>
+                <button id="tool-line" class="tool-button" title="Line">/ </button>
+                <button id="tool-angle" class="tool-button" title="Angle">📐</button>
+            </div>
+            <div class="presets-bubble">
+                <button class="preset-button">1</button>
+                <button class="preset-button">2</button>
+                <button class="preset-button">3</button>
+                <button class="preset-button">4</button>
+                <button class="preset-button">5</button>
+            </div>
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

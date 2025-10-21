@@ -1,0 +1,154 @@
+:root {
+    --bg-color: #f0f0f0;
+    --sidebar-bg: #ffffff;
+    --canvas-bg: #ffffff;
+    --button-bg: #e0e0e0;
+    --button-active-bg: #cccccc;
+    --text-color: #333333;
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 40px);
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 15px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.mode-switcher {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.mode-button {
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.mode-button.active {
+    background-color: var(--button-active-bg);
+}
+
+.sidebar-content {
+    flex-grow: 1;
+}
+
+.new-file-button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-content {
+    flex-grow: 1;
+    position: relative;
+}
+
+.canvas-bubble {
+    background-color: var(--canvas-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.filename-bar {
+    padding: 10px 15px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--bg-color);
+}
+
+.drop-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    color: #999;
+}
+
+#main-canvas {
+    display: none; /* Hidden until an image is loaded */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.toolbar-bubble {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--sidebar-bg);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 10px;
+}
+
+.presets-bubble {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preset-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--sidebar-bg);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.tool-button.active {
+    background-color: var(--button-active-bg);
+}
+
+#overlay-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Make sure clicks go to the main canvas */
+}
